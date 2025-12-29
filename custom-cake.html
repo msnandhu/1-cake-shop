@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Cake Builder | 1+ Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo-main.jpg" alt="1+ Cake Shop Logo">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="custom-cake.html" class="active">Custom Cake</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#cart" class="cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="mobile-menu-toggle"
+                    aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container section">
+            <div class="section-header text-center">
+                <h2>Custom Cake Builder</h2>
+                <p>Create your perfect cake exactly the way you want it</p>
+                <div class="underline-accent"></div>
+            </div>
+
+            <div class="builder-container">
+                <form id="cake-builder-form" class="premium-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="flavor">Flavor</label>
+                            <select id="flavor" name="flavor" required>
+                                <option value="" disabled selected>Select Flavor</option>
+                                <option value="chocolate">Chocolate</option>
+                                <option value="vanilla">Vanilla</option>
+                                <option value="red_velvet">Red Velvet</option>
+                                <option value="strawberry">Strawberry Delight</option>
+                                <option value="black_forest">Black Forest</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="size">Size</label>
+                            <select id="size" name="size" required>
+                                <option value="" disabled selected>Select Size</option>
+                                <option value="0.5">0.5 kg</option>
+                                <option value="1">1 kg</option>
+                                <option value="2">2 kg</option>
+                                <option value="3">3 kg</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description"
+                                placeholder="Describe your dream cake... (e.g., 'Make it look like a forest, write Happy Birthday John in red')"
+                                rows="3" required class="custom-cake-description"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reference-image">Reference Image (Optional)</label>
+                        <input type="file" id="reference-image" name="reference-image" accept="image/*"
+                            class="file-input">
+                        <div id="image-preview-container" class="image-preview-container">
+                            <img id="image-preview" src="" alt="Preview" class="image-preview">
+                            <p class="image-preview-text">Image Selected</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message on Cake</label>
+                        <input type="text" id="message" name="message" placeholder="Happy Birthday!" maxlength="50">
+                    </div>
+
+                    <div class="form-actions text-center">
+                        <button type="submit" class="btn btn-primary">Add Custom Cake to Cart</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>1+ Cake Shop</h3>
+                <p>Near New Checkpost, Pattinamkathan,<br>ECR, Ramanathapuram – 623503</p>
+            </div>
+            <div class="footer-bottom text-center">
+                <p>&copy; 2024 1+ Cake Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

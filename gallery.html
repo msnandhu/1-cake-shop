@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | 1+ Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo-main.jpg" alt="1+ Cake Shop Logo"></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="custom-cake.html">Custom Cake</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#cart" class="cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="mobile-menu-toggle"
+                    aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container section">
+            <div class="section-header text-center">
+                <h2>Our Creations</h2>
+                <p>A glimpse into our sweet world</p>
+                <div class="underline-accent"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/cake-custom-1.jpg" alt="Custom Cake 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/cake-custom-2.jpg" alt="Custom Cake 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/cake-custom-3.jpg" alt="Custom Cake 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/cake-custom-4.jpg" alt="Custom Cake 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/cake-custom-5.jpg" alt="Custom Cake 5">
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="gallery-lightbox" class="lightbox">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Gallery image preview">
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>1+ Cake Shop</h3>
+                <p>Near New Checkpost, Pattinamkathan,<br>ECR, Ramanathapuram – 623503</p>
+            </div>
+            <div class="footer-bottom text-center">
+                <p>&copy; 2024 1+ Cake Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway | 1+ Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo-main.jpg" alt="1+ Cake Shop Logo"></a>
+        </div>
+    </header>
+
+    <main class="payment-container">
+        <div class="payment-card">
+            <h2 class="text-center mb-4">Secure Payment</h2>
+
+            <div class="card-preview">
+                <div class="flex-between-center">
+                    <span>Credit Card</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="25" viewBox="0 0 576 512" fill="white">
+                        <path
+                            d="M512 80c8.8 0 16 7.2 16 16v32H48V96c0-8.8 7.2-16 16-16H512zm16 144V416c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V224H528zM64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64z" />
+                    </svg>
+                </div>
+                <div class="card-number-display">•••• •••• •••• ••••</div>
+                <div class="flex-between">
+                    <div>
+                        <small class="opacity-80 text-sm">Card Holder</small>
+                        <div class="font-medium">YOUR NAME</div>
+                    </div>
+                    <div>
+                        <small class="opacity-80 text-sm">Expires</small>
+                        <div class="font-medium">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <div class="form-group">
+                    <label>Card Holder Name</label>
+                    <input type="text" class="form-input" placeholder="Name on Card" required>
+                </div>
+                <div class="expiry-cvv-grid">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" class="form-input" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="payment-summary-row">
+                    <span>Total Amount:</span>
+                    <span id="payment-amount">₹0</span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Pay Now</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Simple Logic for Payment Page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Retrieve Cart Total
+            const cart = JSON.parse(localStorage.getItem('shopping_cart')) || [];
+            const total = cart.reduce((sum, item) => sum + (item.price || 0), 0);
+            document.getElementById('payment-amount').textContent = `₹${total}`;
+
+            const form = document.getElementById('payment-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Simulate Payment Processing
+                const btn = form.querySelector('button');
+                const originalText = btn.textContent;
+                btn.textContent = "Processing...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    // Success!
+                    btn.textContent = "Success!";
+                    btn.style.backgroundColor = "green";
+
+                    // Trigger Order Creation logic (mocked here, ideally calls API)
+                    completeOrder(cart);
+                }, 2000);
+            });
+        });
+
+        function completeOrder(cart) {
+            const user = JSON.parse(localStorage.getItem('customer_user')) || { name: 'Guest', phone: 'N/A' };
+            const orderId = `#ORD-${Date.now()}`;
+            const orderSummary = cart.map(i => i.name).join(', ');
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price || 0), 0);
+
+            const newOrder = {
+                id: orderId,
+                customer: user.name,
+                cake: orderSummary,
+                amount: totalAmount,
+                status: 'Pending'
+            };
+
+            // API Call to save order
+            fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newOrder)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    // Clear Cart
+                    localStorage.removeItem('shopping_cart');
+
+                    // Show Success Modal Logic (Reused from script.js logic conceptually)
+                    showOrderSuccessModal(newOrder, orderSummary);
+                })
+                .catch(err => {
+                    console.error("Order Save Error", err);
+                    alert("Payment Successful, but error saving order. Contact Support.");
+                });
+        }
+
+        // Duplicated simplified success modal for this standalone page context
+        function showOrderSuccessModal(order, itemName) {
+            const modal = document.createElement('div');
+            Object.assign(modal.style, {
+                position: 'fixed', top: '0', left: '0', width: '100%', height: '100%',
+                backgroundColor: 'rgba(0,0,0,0.8)', zIndex: '1100', display: 'flex',
+                justifyContent: 'center', alignItems: 'center'
+            });
+
+            const shopPhone = "916374169846";
+            const waText = encodeURIComponent(`Hello! I just placed an order on 1+ Cake Shop.\n\nOrder ID: ${order.id}\nItems: ${itemName}\nCustomer: ${order.customer}\n\nPlease confirm my order.`);
+            const waLink = `https://wa.me/${shopPhone}?text=${waText}`;
+
+            modal.innerHTML = `
+                <div style="background: white; padding: 40px; border-radius: 16px; width: 90%; max-width: 450px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">✅</div>
+                    <h2 style="margin-bottom: 10px; color: #28a745;">Order Placed!</h2>
+                    <p style="color: #666; margin-bottom: 20px;">Your order <strong>${order.id}</strong> has been successfully placed.</p>
+                    <a href="${waLink}" class="btn btn-primary" style="display: block; margin-bottom: 10px; text-decoration: none; text-align: center;">Send to Shop (WhatsApp)</a>
+                    <a href="index.html" class="btn btn-secondary" style="display: block; text-decoration: none; text-align: center;">Back to Home</a>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+    </script>
+</body>
+
+</html>

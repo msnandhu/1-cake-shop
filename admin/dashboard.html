@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | 1+ Cake Shop Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="text-white text-lg">1+ Admin</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-view="dashboard">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-link" data-view="orders">
+                    <span>🧾</span> Orders
+                </a>
+                <a href="#" class="nav-link" data-view="products">
+                    <span>🎂</span> Products
+                </a>
+                <a href="#" class="nav-link" data-view="customers">
+                    <span>👥</span> Customers
+                </a>
+                <a href="#" class="nav-link" data-view="settings">
+                    <span>⚙️</span> Settings
+                </a>
+                <a href="#" class="nav-link" data-view="offers">
+                    <span>🏷️</span> Offers
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button onclick="Auth.logout()" class="nav-link w-full justify-start text-danger">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="view-dashboard">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>Dashboard Overview</h1>
+                    <div class="text-muted text-sm" id="current-date">October 24, 2024</div>
+                </div>
+
+                <!-- KPI Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="text-muted">Today's Orders</span>
+                            <span>📦</span>
+                        </div>
+                        <div class="kpi-value" id="kpi-today-orders">0</div>
+                        <div class="kpi-trend trend-up">
+                            <span>⬆ 12%</span> vs yesterday
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="text-muted">Today's Revenue</span>
+                            <span>💰</span>
+                        </div>
+                        <div class="kpi-value" id="kpi-today-revenue">₹0</div>
+                        <div class="kpi-trend trend-up">
+                            <span>⬆ 8%</span> vs yesterday
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="text-muted">Pending Orders</span>
+                            <span>⏳</span>
+                        </div>
+                        <div class="kpi-value" id="kpi-pending">0</div>
+                        <div class="kpi-trend text-muted">
+                            Requires Action
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="text-muted">Total Revenue</span>
+                            <span>📈</span>
+                        </div>
+                        <div class="kpi-value" id="kpi-total-revenue">₹0</div>
+                        <div class="kpi-trend trend-up">
+                            <span>⬆ 24%</span> vs last month
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Sales Overview</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Selling Cakes</h3>
+                        <canvas id="cakesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Preview -->
+                <div class="table-container">
+                    <div class="card-header-flex">
+                        <h3>Recent Orders</h3>
+                        <button class="btn-admin w-auto btn-sm" onclick="navigateTo('orders')">View
+                            All</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Cake</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Order Management View -->
+            <div id="view-orders" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>Order Management</h1>
+                    <div class="flex gap-2">
+                        <button class="btn-admin bg-warning" onclick="filterOrders('Pending')">Pending</button>
+                        <button class="btn-admin" onclick="filterOrders('All')">All Orders</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Cake</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Product Management View -->
+            <div id="view-products" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>Product Management</h1>
+                    <button class="btn-admin w-auto" onclick="openProductModal()">+ Add New Cake</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers View (Placeholder) -->
+            <div id="view-customers" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>Customer Management</h1>
+                </div>
+                <div class="table-container placeholder-content">
+                    <p>Customer data module coming soon.</p>
+                </div>
+            </div>
+
+            <!-- Settings View (Placeholder) -->
+            <div id="view-settings" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>System Settings</h1>
+                </div>
+                <div class="login-card settings-card">
+                    <h3 class="mb-4">Shop Configuration</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label" for="shop-name">Shop Name</label>
+                            <input type="text" id="shop-name" class="form-input" value="1+ Cake Shop">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="admin-email">Admin Email</label>
+                            <input type="email" id="admin-email" class="form-input" value="admin@1pluscake.com"
+                                disabled>
+                        </div>
+                        <button type="button" class="btn-admin" onclick="alert('Settings Saved!')">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Offers View -->
+            <div id="view-offers" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h1>Offers Management</h1>
+                    <button class="btn-admin w-auto" onclick="openOfferModal()">+ Add New Offer</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Banner</th>
+                                <th>Title</th>
+                                <th>Discount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offers-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Offer Modal -->
+            <div id="offer-modal" class="modal">
+                <div class="login-card modal-card">
+                    <h2 class="mb-4">Add Offer</h2>
+                    <form id="offer-form">
+                        <div class="form-group">
+                            <label class="form-label" for="offer-title">Offer Title</label>
+                            <input type="text" id="offer-title" class="form-input" required
+                                placeholder="e.g. Summer Sale">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="offer-discount">Discount Percentage (%)</label>
+                            <input type="number" id="offer-discount" class="form-input" required min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="offer-image">Offer Banner Image</label>
+                            <input type="file" id="offer-image" class="form-input" required accept="image/*">
+                        </div>
+                        <div class="flex gap-2 mt-4">
+                            <button type="button" class="btn-admin bg-border"
+                                onclick="document.getElementById('offer-modal').style.display='none'">Cancel</button>
+                            <button type="submit" class="btn-admin">Save Offer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Product Modal -->
+            <div id="product-modal" class="modal">
+                <div class="login-card modal-card">
+                    <h2 class="mb-4" id="modal-title">Add Cake</h2>
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+                        <div class="form-group">
+                            <label class="form-label" for="product-name">Cake Name</label>
+                            <input type="text" id="product-name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="product-category">Category</label>
+                            <select id="product-category" class="form-input">
+                                <option value="Regular">Regular</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="product-image">Cake Image</label>
+                            <input type="file" id="product-image" class="form-input" accept="image/*">
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="form-group w-full">
+                                <label class="form-label" for="product-price">Price (₹)</label>
+                                <input type="number" id="product-price" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-4">
+                            <button type="button" class="btn-admin bg-border"
+                                onclick="closeProductModal()">Cancel</button>
+                            <button type="submit" class="btn-admin">Save Cake</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | 1+ Cake Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo"><img src="assets/images/logo-main.jpg" alt="1+ Cake Shop Logo"></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="custom-cake.html">Custom Cake</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <h2 class="text-center mb-2">Welcome Back!</h2>
+            <p class="text-center text-muted mb-6">Login to manage your orders</p>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="email">Email Login</div>
+                <div class="auth-tab" data-tab="phone">Phone Login</div>
+            </div>
+
+            <!-- Email Form -->
+            <form id="email-form" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <!-- <div class="text-right mb-2"><a href="#" class="text-sm">Forgot Password?</a></div> -->
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <!-- Phone Form (Hidden) -->
+            <form id="phone-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="+91 9876543210" pattern="[0-9]{10}">
+                </div>
+                <div class="form-group hidden" id="phone-otp-group">
+                    <label>OTP Code</label>
+                    <input type="text" placeholder="1234" maxlength="4">
+                    <small class="text-muted">Test OTP: 1234</small>
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="phone-submit-btn">Send
+                    OTP</button>
+            </form>
+
+            <!-- Register Form (Hidden) -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create a password">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Create Account</button>
+            </form>
+
+            <div class="divider"><span>OR</span></div>
+
+            <div class="social-login">
+                <button class="google-btn" onclick="CustomerAuth.loginGoogle()">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20">
+                    Sign in with Google
+                </button>
+            </div>
+
+            <p class="text-center mt-2 text-sm" id="auth-switch-text">New to 1+ Cake Shop? <a href="#"
+                    id="auth-switch-link" class="text-primary-bold">Create Account</a></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <h3>1+ Cake Shop</h3>
+                <p>Near New Checkpost, Pattinamkathan,<br>ECR, Ramanathapuram – 623503</p>
+            </div>
+            <div class="footer-bottom text-center">
+                <p>&copy; 2024 1+ Cake Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/customer-auth.js"></script>
+</body>
+
+</html>
